@@ -1,0 +1,15 @@
+# Hasil kompilasi Maven
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# Pengaturan editor/IDE lokal
+.vscode/
+.idea/
+*.iml
+
+# File bawaan sistem operasi
+.DS_Store
+Thumbs.db

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Portofolio | ' + ${profile.nama}">Portofolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body id="top">
+    <div class="floating-doodle d1">✿</div>
+    <div class="floating-doodle d2">★</div>
+    <div class="floating-doodle d3">♥</div>
+    <div class="floating-doodle d4">✦</div>
+
+    <div class="bg-slideshow" aria-hidden="true">
+        <div class="bg-slide active" style="background-image: url('/img/PP2.jpeg');"></div>
+        <div class="bg-slide" style="background-image: url('/img/pp3.jpeg');"></div>
+        <div class="bg-slide" style="background-image: url('/img/pp4.jpeg');"></div>
+        <div class="bg-pink-tint"></div>
+    </div>
+
+    <div class="page-wrapper">
+        <nav class="scrap-nav reveal" aria-label="Navigasi Utama">
+            <a href="#about-me" class="nav-brand" th:text="'✦ ' + ${profile.nama}">✦ Sri Wahyuni</a>
+            <div class="nav-links">
+                <a href="#about-me" class="nav-pill active">About Me</a>
+                <a href="#my-journey" class="nav-pill">My Journey</a>
+                <a href="#experience" class="nav-pill">Experience</a>
+                <a href="#keahlian" class="nav-pill">Skills</a>
+                <a href="#projects" class="nav-pill">Projects</a>
+                <a href="#contact-me" class="nav-pill">Connect</a>
+            </div>
+        </nav>
+
+        <header class="scrap-card hero-card reveal" id="about-me">
+            <div class="hero-text">
+                <span class="pill-tag pop-item">D4 TRPL • SPRING BOOT</span>
+                <h1 class="display-title">ABOUT<br><span>ME!</span></h1>
+                <p class="olive-note" th:text="${profile.deskripsiSingkat}">Deskripsi singkat...</p>
+                <div class="meta-strip">
+                    <span class="pink-badge" th:text="${profile.nama}">Sri Wahyuni</span>
+                    <span class="meta-sep">|</span>
+                    <span class="nim-text" th:text="${profile.nim}">D4 TRPL</span>
+                </div>
+                <p class="prodi-text" th:text="${profile.programStudi}">D4 Teknologi Rekayasa Perangkat Lunak</p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary-pill">Lihat Proyek</a>
+                    <button type="button" class="btn-secondary-pill" id="copyEmailBtn" th:data-email="${profile.email}">Salin Email</button>
+                    <a href="#contact-me" class="btn-ghost-pill">Hubungi Saya</a>
+                </div>
+
+                <div class="proof-strip">
+                    <span><strong>3</strong> Proyek Backend &amp; Web</span>
+                    <span>•</span>
+                    <span><strong>7</strong> Peran Organisasi &amp; Panitia</span>
+                    <span>•</span>
+                    <span><strong>Java 21 • Spring Boot • Humas</strong></span>
+                </div>
+            </div>
+
+            <div class="polaroid-wrap">
+                <div class="clip-pin"></div>
+                <div class="polaroid-frame">
+                    <img th:src="${profile.fotoUrl}" alt="Foto Profil Sri Wahyuni">
+                    <div class="polaroid-deco deco-star">✦</div>
+                    <div class="polaroid-deco deco-heart">♥</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="scrap-card reveal" id="my-journey">
+            <h2 class="section-title">My Journey <span class="title-star">★</span></h2>
+            <div class="timeline-grid">
+                <div class="journey-item" th:each="edu, iter : ${educations}" th:style="'--delay:' + (${iter.index} * 0.15) + 's'">
+                    <span class="olive-pill" th:text="${edu.tahun}">2025 - Sekarang</span>
+                    <h3 th:text="${edu.institusi}">Institusi</h3>
+                    <p class="journey-major" th:text="${edu.jurusan}">Jurusan</p>
+                    <p class="journey-note" th:text="${edu.catatan}">Catatan</p>
+                    <p class="journey-address" th:text="'📍 ' + ${edu.alamat}">Alamat</p>
+
+                    <button type="button" class="btn-ghost-pill map-toggle-btn"
+                            th:attr="data-map-toggle='map-box-' + ${iter.index}">
+                        Tampilkan Peta
+                    </button>
+
+                    <div class="map-box is-hidden" th:id="'map-box-' + ${iter.index}">
+                        <div class="edu-map"
+                             th:id="'edu-map-' + ${iter.index}"
+                             th:attr="data-lat=${edu.latitude},data-lng=${edu.longitude},data-title=${edu.institusi}"></div>
+                        <a class="map-external-link"
+                           th:href="'https://www.google.com/maps/search/?api=1&query=' + ${edu.mapQuery}"
+                           target="_blank" rel="noopener noreferrer">
+                            Buka di Google Maps ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="scrap-card reveal" id="experience">
+            <h2 class="section-title">Experience &amp; Organization <span class="title-star">✦</span></h2>
+            <div class="filter-tabs" role="tablist" aria-label="Filter pengalaman">
+                <button type="button" class="tab-btn active" data-filter="ALL">Semua</button>
+                <button type="button" class="tab-btn" data-filter="ORGANISASI">Organisasi</button>
+                <button type="button" class="tab-btn" data-filter="KEPANITIAAN">Kepanitiaan</button>
+            </div>
+            <div class="timeline-grid">
+                <article class="journey-item exp-card"
+                         th:each="exp, iter : ${experiences}"
+                         th:attr="data-category=${exp.kategori}"
+                         th:style="'--delay:' + (${iter.index} * 0.08) + 's'">
+                    <div class="exp-meta-top">
+                        <span class="olive-pill" th:text="${exp.periode}">2025 – Sekarang</span>
+                        <span class="category-chip" th:text="${exp.kategori}">ORGANISASI</span>
+                    </div>
+                    <h3 th:text="${exp.peran}">Peran</h3>
+                    <p class="journey-major" th:text="${exp.organisasi}">Organisasi</p>
+                    <ul class="exp-list">
+                        <li th:each="item : ${exp.poin}" th:text="${item}">Uraian tugas</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="scrap-card reveal" id="keahlian">
+            <h2 class="section-title">What I Do Well <span class="title-flower">✿</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card" th:each="skill, iter : ${skills}" th:style="'--delay:' + (${iter.index} * 0.1) + 's'">
+                    <div class="skill-header">
+                        <span class="pink-badge" th:text="${skill.nama}">Skill</span>
+                        <span class="stack-pill" th:text="${skill.tingkat}">Core Stack</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" th:attr="data-width=${skill.persentase} + '%'"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="scrap-card reveal" id="projects">
+            <h2 class="section-title">My Projects <span class="title-star">✦</span></h2>
+            <div class="projects-grid">
+                <article class="project-card" th:each="proj, iter : ${projects}" th:style="'--delay:' + (${iter.index} * 0.12) + 's'">
+                    <h3 th:text="${proj.judul}">Judul Proyek</h3>
+                    <p th:text="${proj.deskripsi}">Deskripsi proyek...</p>
+                    <div class="tech-tag" th:text="${proj.teknologi}">Spring Boot</div>
+                </article>
+            </div>
+        </section>
+
+        <section class="scrap-card contact-card reveal" id="contact-me">
+            <div class="contact-info">
+                <h2 class="section-title">Connect <span class="title-flower">♥</span></h2>
+                <p class="olive-note">Terbuka untuk peluang magang, kolaborasi proyek backend/web, atau koordinasi acara.</p>
+                <div class="contact-links">
+                    <a th:href="'mailto:' + ${profile.email}" class="contact-pill">
+                        <span>Email:</span> <strong th:text="${profile.email}">email@cwe.ac.id</strong>
+                    </a>
+                    <a th:href="${profile.githubUrl}" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                        <span>GitHub:</span> <strong th:text="${profile.githubUrl}">github.com</strong>
+                    </a>
+                    <a th:href="${profile.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                        <span>LinkedIn:</span> <strong th:text="${profile.linkedinUrl}">linkedin.com</strong>
+                    </a>
+                    <a th:href="${profile.instagramUrl}" target="_blank" rel="noopener noreferrer" class="contact-pill">
+                        <span>Instagram:</span> <strong th:text="${profile.instagramUrl}">instagram.com</strong>
+                    </a>
+                </div>
+            </div>
+
+            <form id="contactForm" class="scrap-form">
+                <h3>Kirim Pesan</h3>
+                <div class="form-group">
+                    <label for="nama">Nama</label>
+                    <input type="text" id="nama" name="nama" placeholder="Nama lengkap / Recruiter" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="nama@perusahaan.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan" name="pesan" rows="3" placeholder="Tulis pesan atau kesempatan kolaborasi..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Kirim Pesan ✉</button>
+                <div id="formStatus" class="form-status"></div>
+            </form>
+        </section>
+
+        <footer class="site-footer reveal">
+            <span>© 2026 Sri Wahyuni — D4 Teknologi Rekayasa Perangkat Lunak</span>
+            <a href="#top" class="btn-ghost-pill">Kembali ke Atas ↑</a>
+        </footer>
+    </div>
+
+    <!-- Case Study Modal -->
+    <div class="cs-modal" id="caseStudyModal" aria-hidden="true">
+        <div class="cs-modal-backdrop" data-close-modal></div>
+        <div class="cs-modal-card" role="dialog" aria-modal="true" aria-labelledby="csTitle">
+            <button type="button" class="cs-close" data-close-modal aria-label="Tutup">✕</button>
+            <span class="olive-pill" id="csTech">Java • Spring Boot</span>
+            <h3 id="csTitle">Judul Proyek</h3>
+            <div class="cs-grid">
+                <div><h4>Masalah</h4><p id="csProblem"></p></div>
+                <div><h4>Solusi &amp; Arsitektur</h4><p id="csSolution"></p></div>
+                <div><h4>Tantangan</h4><p id="csChallenge"></p></div>
+                <div><h4>Hasil</h4><p id="csImpact"></p></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script th:src="@{/js/kontak.js}"></script>
+</body>
+</html>
