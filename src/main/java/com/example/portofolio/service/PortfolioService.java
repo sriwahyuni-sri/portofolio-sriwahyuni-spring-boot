@@ -28,7 +28,7 @@ public class PortfolioService {
                 "D4 Teknologi Rekayasa Perangkat Lunak",
                 "/img/pp1.jpeg",
                 "Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak yang berfokus pada pengembangan backend Java/Spring Boot, antarmuka web, serta pengujian REST API menggunakan HTTPie, dan berpengalaman dalam kepanitiaan serta organisasi kampus.",
-                "sruwahyunish1202@gmail.com",
+                "sriwahyunish1202@gmail.com",
                 "https://github.com/sriwahyuni-sri",
                 "https://www.linkedin.com/in/sriwahyuni-wahsri",
                 "https://www.instagram.com/wahssriy"
