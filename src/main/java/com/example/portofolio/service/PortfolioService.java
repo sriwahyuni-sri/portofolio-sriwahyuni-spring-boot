@@ -120,12 +120,12 @@ public class PortfolioService {
                 )
         ));
 
-        skills.add(new Skill(1L, "Java & Spring Boot", "intermediate", 83));
-        skills.add(new Skill(2L, "REST API & HTTPie", "intermediate", 80));
+        skills.add(new Skill(1L, "Design Grafis", "intermediate", 83));
+        skills.add(new Skill(2L, "Photography", "intermediate", 80));
         skills.add(new Skill(3L, "HTML, CSS & Thymeleaf", "intermediate", 78));
-        skills.add(new Skill(4L, "SQL & MySQL", "advanced", 90));
+        skills.add(new Skill(4L, "Microsoft Office Suite ", "advanced", 90));
         skills.add(new Skill(5L, "Git & GitHub", "intermediate", 80));
-        skills.add(new Skill(6L, "Public Speaking & Humas", "advanced", 85));
+        skills.add(new Skill(6L, "Public Speaking", "advanced", 85));
 
         projects.add(new Project(
                 projectIdGen.getAndIncrement(),
