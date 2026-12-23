@@ -181,4 +181,9 @@ public class PortfolioService {
         messages.add(message);
         return message;
     }
+
+        public List<ContactMessage> getMessages() {
+        return messages;
+    }
+
 }

@@ -16,6 +16,13 @@ public class ContactMessage {
     @NotBlank(message = "Pesan wajib diisi")
     private String pesan;
 
+public ContactMessage(Long id, String nama, String email, String pesan) {
+        this.id = id;
+        this.nama = nama;
+        this.email = email;
+        this.pesan = pesan;
+    }
+
     public ContactMessage() {}
 
     public Long getId() { return id; }
